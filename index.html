@@ -2,27 +2,30 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <link rel="preload" as="image" href="assets/ugn.jpeg">
 <meta name="theme-color" content="#0f1626">
-<meta name="description" content="Explore UGN Studios' interactive city, games, software, creator tools, infrastructure and public projects from Universal Gaming Network.">
+<meta name="description" content="Explore UGN Studios' interactive city of 54 project destinations, including games, software, creative tools and community projects from Universal Gaming Network.">
 <link rel="canonical" href="https://studios.universalgaming.us/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="UGN Studios">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://studios.universalgaming.us/">
-<meta property="og:title" content="UGN Studios | Independent Game Development">
-<meta property="og:description" content="Explore UGN Studios' interactive city, games, software, creator tools, infrastructure and public projects from Universal Gaming Network.">
+<meta property="og:title" content="UGN Studios | Games, Software &amp; Game Development">
+<meta property="og:description" content="Explore UGN Studios' interactive city of 54 project destinations, including games, software, creative tools and community projects from Universal Gaming Network.">
 <meta property="og:image" content="https://studios.universalgaming.us/assets/poster.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="UGN Studios cinematic city artwork">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="UGN Studios | Independent Game Development">
-<meta name="twitter:description" content="Explore UGN Studios' interactive city, games, software, creator tools, infrastructure and public projects from Universal Gaming Network.">
+<meta name="twitter:title" content="UGN Studios | Games, Software &amp; Game Development">
+<meta name="twitter:description" content="Explore UGN Studios' interactive city of 54 project destinations, including games, software, creative tools and community projects from Universal Gaming Network.">
 <meta name="twitter:image" content="https://studios.universalgaming.us/assets/poster.jpg">
 <meta name="twitter:image:alt" content="UGN Studios cinematic city artwork">
 <link rel="icon" type="image/jpeg" href="https://studios.universalgaming.us/assets/ugn.jpeg">
-<title>UGN Studios | Independent Game Development</title>
+<title>UGN Studios | Games, Software &amp; Game Development</title>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -32,7 +35,7 @@
       "@id": "https://studios.universalgaming.us/#organization",
       "name": "UGN Studios",
       "url": "https://studios.universalgaming.us/",
-      "description": "Explore UGN Studios' interactive city, games, software, creator tools, infrastructure and public projects from Universal Gaming Network.",
+      "description": "Explore UGN Studios' interactive city of 54 project destinations, including games, software, creative tools and community projects from Universal Gaming Network.",
       "logo": "https://studios.universalgaming.us/assets/ugn.jpeg",
       "parentOrganization": {
         "@type": "Organization",
@@ -56,16 +59,24 @@
     {
       "@type": "WebPage",
       "@id": "https://studios.universalgaming.us/#webpage",
-      "name": "UGN Studios | Independent Game Development",
+      "name": "UGN Studios | Games, Software & Game Development",
       "url": "https://studios.universalgaming.us/",
-      "description": "Explore UGN Studios' interactive city, games, software, creator tools, infrastructure and public projects from Universal Gaming Network.",
+      "description": "Explore UGN Studios' interactive city of 54 project destinations, including games, software, creative tools and community projects from Universal Gaming Network.",
       "isPartOf": {
         "@id": "https://studios.universalgaming.us/#website"
       },
       "about": {
         "@id": "https://studios.universalgaming.us/#organization"
       },
-      "inLanguage": "en"
+      "inLanguage": "en",
+      "hasPart": [
+        {
+          "@id": "https://studios.universalgaming.us/games/#webpage"
+        },
+        {
+          "@id": "https://studios.universalgaming.us/about/#webpage"
+        }
+      ]
     }
   ]
 }
@@ -1610,7 +1621,7 @@ function follow(t){
   }
   const blocked=+process.style.opacity>.2&&cx<box.right+12&&top>box.top-20;
   const nearHero=+hero.style.opacity>.2&&top<headline.bottom+28&&Math.abs(cx-W/2)<Math.min(250,W/2);
-  const out=(cx<18||cx>W-18||top<72||top>H-26||blocked||(+cue.style.opacity>.1&&top>H-88&&Math.abs(cx-W/2)<165));
+  const out=(cx<18||cx>W-18||top<Math.max(72,document.querySelector('.nav').getBoundingClientRect().bottom+8)||top>H-26||blocked||(+cue.style.opacity>.1&&top>H-88&&Math.abs(cx-W/2)<165));
   button.hidden=out;
   if(out)continue;
   const lift=nearHero?clamp((headline.bottom+29-cy)/(h*k)+.5,.15,.67):.15;
@@ -1676,7 +1687,8 @@ function renderCity(){
  }
 }
 function resetCity(){
- zoom=Math.min(1,(view.clientHeight/751)/(view.clientWidth/1200)*1.045);ox=(view.clientWidth-1200*scale())/2;oy=(view.clientHeight-751*scale())/2;renderCity()
+ const cover=Math.max(view.clientWidth/1200,view.clientHeight/751),fit=Math.min(view.clientWidth/1200,view.clientHeight/751)/cover;
+ zoom=matchMedia('(max-width:760px) and (orientation:portrait)').matches?clamp(.78/cover,fit,1):Math.min(1,(view.clientHeight/751)/(view.clientWidth/1200)*1.045);ox=(view.clientWidth-1200*scale())/2;oy=(view.clientHeight-751*scale())/2;renderCity()
 }
 function zoomBy(f,x=view.clientWidth/2,y=view.clientHeight/2){
  const old=zoom,fit=Math.min(view.clientWidth/1200,view.clientHeight/751)/Math.max(view.clientWidth/1200,view.clientHeight/751);
