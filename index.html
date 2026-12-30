@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preload" as="image" href="assets/ugn.jpeg">
 <meta name="theme-color" content="#0f1626">
-<meta name="description" content="UGN Studios is the independent game development studio behind Universal Gaming Network. Explore original games, immersive worlds and Project: Extinction.">
+<meta name="description" content="Explore UGN Studios' interactive city, games, software, creator tools, infrastructure and public projects from Universal Gaming Network.">
 <link rel="canonical" href="https://studios.universalgaming.us/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
@@ -13,12 +13,12 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://studios.universalgaming.us/">
 <meta property="og:title" content="UGN Studios | Independent Game Development">
-<meta property="og:description" content="UGN Studios is the independent game development studio behind Universal Gaming Network. Explore original games, immersive worlds and Project: Extinction.">
+<meta property="og:description" content="Explore UGN Studios' interactive city, games, software, creator tools, infrastructure and public projects from Universal Gaming Network.">
 <meta property="og:image" content="https://studios.universalgaming.us/assets/poster.jpg">
 <meta property="og:image:alt" content="UGN Studios cinematic city artwork">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="UGN Studios | Independent Game Development">
-<meta name="twitter:description" content="UGN Studios is the independent game development studio behind Universal Gaming Network. Explore original games, immersive worlds and Project: Extinction.">
+<meta name="twitter:description" content="Explore UGN Studios' interactive city, games, software, creator tools, infrastructure and public projects from Universal Gaming Network.">
 <meta name="twitter:image" content="https://studios.universalgaming.us/assets/poster.jpg">
 <meta name="twitter:image:alt" content="UGN Studios cinematic city artwork">
 <link rel="icon" type="image/jpeg" href="https://studios.universalgaming.us/assets/ugn.jpeg">
@@ -32,7 +32,7 @@
       "@id": "https://studios.universalgaming.us/#organization",
       "name": "UGN Studios",
       "url": "https://studios.universalgaming.us/",
-      "description": "UGN Studios is the independent game development studio behind Universal Gaming Network. Explore original games, immersive worlds and Project: Extinction.",
+      "description": "Explore UGN Studios' interactive city, games, software, creator tools, infrastructure and public projects from Universal Gaming Network.",
       "logo": "https://studios.universalgaming.us/assets/ugn.jpeg",
       "parentOrganization": {
         "@type": "Organization",
@@ -58,7 +58,7 @@
       "@id": "https://studios.universalgaming.us/#webpage",
       "name": "UGN Studios | Independent Game Development",
       "url": "https://studios.universalgaming.us/",
-      "description": "UGN Studios is the independent game development studio behind Universal Gaming Network. Explore original games, immersive worlds and Project: Extinction.",
+      "description": "Explore UGN Studios' interactive city, games, software, creator tools, infrastructure and public projects from Universal Gaming Network.",
       "isPartOf": {
         "@id": "https://studios.universalgaming.us/#website"
       },
@@ -309,6 +309,22 @@ html:has(dialog[open]){overflow:hidden}
 .nav-link,.pill{text-decoration:none}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .seo-page-link{display:inline-flex;margin-top:16px;color:var(--lime);font-weight:600;font-size:14px;text-underline-offset:4px}
+/* Project directory: keep the original map, controls, marker and modal styles. */
+#map-plane .pin{--lift:50%;--d:24px}
+#map-plane .pin .marker i{height:7px}
+#map-plane .pin.low strong{top:calc(50% + var(--d)/2 + 13px)}
+#map-plane .pin strong{z-index:2}
+#map-plane .pin:hover,#map-plane .pin:focus-visible{z-index:6}
+#map-plane .pin.named .marker{--d:30px;border-color:#d2f5ff}
+.map-list{width:min(350px,calc(100vw - 28px));padding:0;display:flex;flex-direction:column;overflow:hidden}
+.directory-tools{display:grid;gap:8px;padding:12px;border-bottom:1px solid #dfedff26;flex:none}
+.directory-tools input,.directory-tools select{width:100%;min-width:0;background:#19263a;border:1px solid #dfedff36;border-radius:7px;color:var(--ink);font:inherit;padding:10px}
+.directory-tools input:focus-visible,.directory-tools select:focus-visible{outline:2px solid var(--lime)}
+#project-count{font-size:12px;color:var(--secondary)}
+#directory-results{display:grid;gap:2px;padding:7px;overflow-y:auto;overscroll-behavior:contain;min-height:0}
+#directory-results button[hidden]{display:none}
+#directory-results button small{line-height:1.3}
+.project-actions .pill{height:auto;min-height:42px;white-space:normal;text-align:center;padding-block:10px;max-width:100%;overflow-wrap:anywhere}
 </style>
 <noscript><style>.loader,.cue,#enter,.nav-right [data-dialog="join"],#anchors,.process{display:none!important}.track{height:100vh}.hero-stage{position:absolute}.scene{position:relative}</style></noscript>
 <meta name="msvalidate.01" content="70D5BDE9D26B5D0F754583D588733D1E">
@@ -325,7 +341,7 @@ html:has(dialog[open]){overflow:hidden}
  </div>
  <div id="anchors" aria-label="Interactive buildings"></div>
  <nav class="nav" aria-label="Main navigation">
-  <div class="nav-left"><a class="nav-link" href="/games/" data-dialog="games">Our Games</a><a class="nav-link" href="/about/" data-dialog="about">About Us</a></div>
+  <div class="nav-left"><a class="nav-link" href="/games/" data-dialog="games">Our Projects</a><a class="nav-link" href="/about/" data-dialog="about">About Us</a></div>
   <button class="wordmark" id="home" aria-label="UGN Studios, return to start">UGN STUDIOS</button>
   <div class="nav-right"><button class="pill" data-dialog="join">Join Our Team</button><button class="pill lime" id="enter"><span class="city-icon" aria-hidden="true"></span>Explore City</button></div>
  </nav>
@@ -374,10 +390,14 @@ html:has(dialog[open]){overflow:hidden}
   <div id="map-plane"></div>
  </div>
  <div class="map-head"><h2 id="map-title">UGN City</h2><button type="button" class="pill" id="leave">Exit city</button></div>
- <div class="map-list" hidden id="locations" aria-label="City directory"></div>
+ <div class="map-list" hidden id="locations" aria-label="City project directory">
+  <div class="directory-tools"><label class="visually-hidden" for="project-search">Search projects</label><input id="project-search" type="search" placeholder="Search projects" autocomplete="off">
+  <label class="visually-hidden" for="project-category">Project category</label><select id="project-category"><option value="">All categories</option><option value="Network">Network</option><option value="Games &amp; worlds">Games &amp; worlds</option><option value="Minecraft">Minecraft</option><option value="Engines &amp; creation">Engines &amp; creation</option><option value="Software &amp; AI">Software &amp; AI</option><option value="Infrastructure">Infrastructure</option><option value="Media &amp; community">Media &amp; community</option><option value="Reference libraries">Reference libraries</option></select>
+  <div id="project-count" role="status"></div></div><div id="directory-results"></div>
+  </div>
  <div class="map-controls">
   <button class="pill directory" id="directory" aria-expanded="false" aria-controls="locations">Directory</button>
-  <span>Drag to explore · Select a building</span>
+  <span>Drag to explore · Select a project building</span>
   <button class="pill zoom" id="minus" aria-label="Zoom out">−</button>
   <button class="pill" id="reset">Reset</button>
   <button class="pill zoom" id="plus" aria-label="Zoom in">+</button>
@@ -385,10 +405,11 @@ html:has(dialog[open]){overflow:hidden}
 </dialog>
 <template id="games">
  <div class="eyebrow">UGN Studios</div>
- <h2 id="dialog-title">Our games</h2>
+ <h2 id="dialog-title">Our projects</h2>
+ <button class="tile" data-dialog="craft" style="--pos:20.1% 23.2%"><small>Voxel sandbox · Active preview</small><b>UGN Craft</b></button>
  <button class="tile" data-dialog="minecraft" style="--pos:83% 28%"><small>Minecraft · Java &amp; Bedrock</small><b>Universal Gaming</b></button>
  <button class="tile" data-dialog="extinction" style="--pos:17% 65%"><small>In development</small><b>Project: Extinction</b></button>
- <a class="seo-page-link" href="/games/">View all games and projects</a>
+ <div class="foot-actions"><button class="pill lime" id="open-project-city">Explore all project buildings</button></div><a class="seo-page-link" href="/games/">View the complete project directory</a>
 </template>
 <template id="minecraft">
  <div class="panorama" style="--pos:79% 28%;--crop:335%"></div>
@@ -399,7 +420,7 @@ html:has(dialog[open]){overflow:hidden}
  <div class="address"><div><span>Bedrock port</span><b>19132</b></div><button data-copy="19132" aria-label="Copy Bedrock port">Copy</button></div>
  <small>In Minecraft, choose Add Server. Enter the address on either edition. On Bedrock, enter the port separately.</small>
  <div aria-live="polite" class="copy-note"></div>
- <div class="foot-actions"><button class="pill" data-dialog="games">Our games</button><button class="pill lime" data-dialog="biomes">Explore the SMP</button></div>
+ <div class="foot-actions"><button class="pill" data-dialog="games">Our games</button><button class="pill lime" data-dialog="biomes">Explore the SMP</button><a class="pill" href="https://www.universalgaming.us/">Official website</a><a class="pill" href="https://discord.universalgaming.us/">Discord</a></div>
 </template>
 <template id="extinction">
  <div class="panorama" style="--pos:18% 60%;--crop:315%"></div>
@@ -407,7 +428,7 @@ html:has(dialog[open]){overflow:hidden}
  <h2 id="dialog-title">Project: Extinction</h2>
  <p>A city falls silent after a nuclear strike. Then the infected start moving. Take to the rooftops, search abandoned buildings for supplies and make it back to safety before nightfall.</p>
  <p>We’re designing a story campaign with co-op survival, dynamic hordes and a city you can cross on foot or by vehicle.</p>
- <div class="foot-actions"><button class="pill" data-dialog="games">Our games</button><button class="pill lime" data-dialog="survival">Survival systems</button></div>
+ <div class="foot-actions"><button class="pill" data-dialog="games">Our games</button><button class="pill lime" data-dialog="survival">Survival systems</button><a class="pill lime" href="https://extinction.universalgaming.us/">Official website</a><a class="pill" href="https://github.com/Universal-Gaming/Project-Extinction-">GitHub</a><button class="pill" data-dialog="extinction-map">NYC map project</button></div>
 </template>
 
 <template id="about">
@@ -418,7 +439,7 @@ html:has(dialog[open]){overflow:hidden}
  <h3>Gameplay reimagined</h3><p>Innovative mechanics, dynamic intelligence and realistic environments are at the heart of our vision.</p>
  <h3>The future of UGN</h3><p>We aim to build passionate communities and continually push our creative and technological boundaries.</p>
  <button class="pill lime" data-dialog="games">Explore our games</button>
- <div><a class="seo-page-link" href="/about/">Read about UGN Studios</a></div>
+ <div><a class="seo-page-link" href="/about/">Read about UGN Studios</a></div><div class="foot-actions"><a class="pill" href="https://github.com/Universal-Gaming/UGN-Studios">GitHub</a><a class="pill" href="/games/">All projects</a></div>
 </template>
 <template id="join">
  <div class="eyebrow">Join UGN</div>
@@ -427,6 +448,414 @@ html:has(dialog[open]){overflow:hidden}
  <div id="join-info">When you express interest, tell us what you build, your main skills, and share examples of your work. Applications are not yet open through this website.</div>
  <button class="pill lime" id="copy-interest">Copy expression of interest</button>
  <p id="copy-status" role="status" style="margin:12px 0 0;font-size:14px"></p>
+</template>
+<template id="craft">
+ <div class="panorama" aria-hidden="true" style="--pos:20.1% 23.2%;--crop:345%"></div>
+ <div class="eyebrow">Games &amp; worlds · Active preview</div>
+ <h2 id="dialog-title">UGN Craft</h2>
+ <p>An original voxel sandbox for web browsers and Discord Activities, with exploration, building, crafting and survival. Multiplayer is under ongoing development.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://ugncraft.universalgaming.us/">Visit website</a><a class="pill" href="https://craft.sdk.universalgaming.us/">Play preview</a><a class="pill" href="https://github.com/Universal-Gaming/UGN-Craft">GitHub · UGN-Craft</a><a class="pill" href="https://github.com/Universal-Gaming/UGN-Craft-Website">GitHub · UGN-Craft-Website</a></div>
+ <div><a class="seo-page-link" href="/games/#project-craft">Project directory</a></div>
+</template>
+<template id="extinction-map">
+ <div class="panorama" aria-hidden="true" style="--pos:25.4% 57.5%;--crop:345%"></div>
+ <div class="eyebrow">Games &amp; worlds · WebGPU preview</div>
+ <h2 id="dialog-title">Project: Extinction — NYC Map</h2>
+ <p>A separate interactive New York geography explorer built on the MIT-licensed Slop New York engine; street-level coverage across the five boroughs remains in development.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://extinction-map.universalgaming.us/">Visit website</a><a class="pill" href="https://github.com/Universal-Gaming/UGN-Project-Extintion-Map">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-extinction-map">Project directory</a></div>
+</template>
+<template id="meridian">
+ <div class="panorama" aria-hidden="true" style="--pos:8.6% 61.4%;--crop:345%"></div>
+ <div class="eyebrow">Games &amp; worlds · Windows preview</div>
+ <h2 id="dialog-title">Meridian City</h2>
+ <p>Original open-world game development preview built with UGN Engine. A standalone Windows x64 preview is available; production features and performance acceptance remain unfinished.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://github.com/Universal-Gaming/Meridian-City/releases">Preview releases</a><a class="pill" href="https://github.com/Universal-Gaming/Meridian-City">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-meridian">Project directory</a></div>
+</template>
+<template id="cosmic">
+ <div class="panorama" aria-hidden="true" style="--pos:63.3% 63.6%;--crop:345%"></div>
+ <div class="eyebrow">Games &amp; worlds · Windows preview</div>
+ <h2 id="dialog-title">Cosmic Deception</h2>
+ <p>Original social-deduction game built using UGN Engine. Offline practice is available in the preview; online play requires a separate dedicated server.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://github.com/Universal-Gaming/Cosmic-Deception/releases">Preview releases</a><a class="pill" href="https://github.com/Universal-Gaming/Cosmic-Deception">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-cosmic">Project directory</a></div>
+</template>
+<template id="tank">
+ <div class="panorama" aria-hidden="true" style="--pos:0.0% 41.5%;--crop:345%"></div>
+ <div class="eyebrow">Games &amp; worlds · Browser experience</div>
+ <h2 id="dialog-title">UGN Tank</h2>
+ <p>An interactive 3D aquarium studio with customizable tanks, stylized aquatic creatures, decorations, camera controls and local saves.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://aquarium.universalgaming.us/">Visit website</a><a class="pill" href="https://github.com/Universal-Gaming/UGN-Tank">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-tank">Project directory</a></div>
+</template>
+<template id="emulator">
+ <div class="panorama" aria-hidden="true" style="--pos:57.6% 76.5%;--crop:345%"></div>
+ <div class="eyebrow">Games &amp; worlds · Browser experience</div>
+ <h2 id="dialog-title">UGN Emulator</h2>
+ <p>A console-emulation museum with a homebrew library and a searchable title index. Use legally held local game files for other titles; the index is not a hosted commercial game library.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://emulator.universalgaming.us/">Visit website</a><a class="pill" href="https://github.com/Universal-Gaming/UGN-Emulator">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-emulator">Project directory</a></div>
+</template>
+<template id="gta-guide">
+ <div class="panorama" aria-hidden="true" style="--pos:76.4% 64.9%;--crop:345%"></div>
+ <div class="eyebrow">Games &amp; worlds · Independent fan guide</div>
+ <h2 id="dialog-title">UGN GTA VI Guide</h2>
+ <p>A fan-made game companion with schematic map, mission tracking, collectibles, notes and local progress backups. Not an official Rockstar product.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://gta6.universalgaming.us/">Visit website</a><a class="pill" href="https://github.com/Universal-Gaming/GTA-6-Guide">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-gta-guide">Project directory</a></div>
+</template>
+<template id="port-meridian">
+ <div class="panorama" aria-hidden="true" style="--pos:72.8% 73.8%;--crop:345%"></div>
+ <div class="eyebrow">Games &amp; worlds · Browser sandbox</div>
+ <h2 id="dialog-title">Port Meridian</h2>
+ <p>UGN&#39;s independently licensed original city sandbox, included alongside a separate map research project. Explore the original city without GTA IV files.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://city.universalgaming.us/">Visit website</a><a class="pill" href="https://github.com/Universal-Gaming/UGN-Grandtheftauto">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-port-meridian">Project directory</a></div>
+</template>
+<template id="drive">
+ <div class="panorama" aria-hidden="true" style="--pos:100.0% 91.0%;--crop:345%"></div>
+ <div class="eyebrow">Games &amp; worlds · Development repository</div>
+ <h2 id="dialog-title">UGN Drive</h2>
+ <p>A Three.js and WebGL2 browser-engine repository related to interactive driving and city-scale game development. See its source for current scope and upstream credit.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://github.com/Universal-Gaming/UGN-Drive">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-drive">Project directory</a></div>
+</template>
+<template id="elements">
+ <div class="panorama" aria-hidden="true" style="--pos:27.5% 1.9%;--crop:345%"></div>
+ <div class="eyebrow">Games &amp; worlds · Upstream-based project</div>
+ <h2 id="dialog-title">UGN Elements</h2>
+ <p>A falling-sand cellular simulation codebase based on Sandspiel, using Rust, WebAssembly and WebGL.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://github.com/Universal-Gaming/UGN-Elements">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-elements">Project directory</a></div>
+</template>
+<template id="shooter">
+ <div class="panorama" aria-hidden="true" style="--pos:100.0% 25.7%;--crop:345%"></div>
+ <div class="eyebrow">Games &amp; worlds · Upstream-based project</div>
+ <h2 id="dialog-title">UGN Shooter</h2>
+ <p>A browser 3D shooter-engine codebase based on BananaBread and Cube 2. The inherited upstream project is no longer actively maintained; see the repository for status.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://github.com/Universal-Gaming/UGN-Shooter">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-shooter">Project directory</a></div>
+</template>
+<template id="rustcraft">
+ <div class="panorama" aria-hidden="true" style="--pos:50.8% 73.1%;--crop:345%"></div>
+ <div class="eyebrow">Games &amp; worlds · Upstream-based project</div>
+ <h2 id="dialog-title">UGN Rustcraft</h2>
+ <p>Rustcraft-based voxel survival sandbox source, with Bevy, procedural worlds and multiplayer systems inherited from the upstream project.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://github.com/Universal-Gaming/UGN-rustcraft">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-rustcraft">Project directory</a></div>
+</template>
+<template id="launcher">
+ <div class="panorama" aria-hidden="true" style="--pos:96.6% 47.3%;--crop:345%"></div>
+ <div class="eyebrow">Minecraft · Experimental preview</div>
+ <h2 id="dialog-title">UGN Rust Launcher</h2>
+ <p>A native Rust Minecraft-compatible client and launcher project. Microsoft/Minecraft game authorization and full gameplay acceptance are not yet confirmed; check the official page for current testing downloads.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://launcher.universalgaming.us/">Visit website</a><a class="pill" href="https://github.com/Universal-Gaming/UGN-Rust-Launcher">GitHub · UGN-Rust-Launcher</a><a class="pill" href="https://github.com/Universal-Gaming/UGN-Launcher">GitHub · UGN-Launcher</a></div>
+ <div><a class="seo-page-link" href="/games/#project-launcher">Project directory</a></div>
+</template>
+<template id="bedrock">
+ <div class="panorama" aria-hidden="true" style="--pos:88.5% 56.0%;--crop:345%"></div>
+ <div class="eyebrow">Minecraft · Browser client</div>
+ <h2 id="dialog-title">UGN Java (UGN Bedrock)</h2>
+ <p>A browser-first Java-compatible Minecraft client project using open-source PrismarineJS ecosystem technology. Consult the site for supported versions.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://bedrock.universalgaming.us/">Visit website</a><a class="pill" href="https://github.com/Universal-Gaming/UGN-Bedrock">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-bedrock">Project directory</a></div>
+</template>
+<template id="webplay">
+ <div class="panorama" aria-hidden="true" style="--pos:100.0% 58.6%;--crop:345%"></div>
+ <div class="eyebrow">Minecraft · Browser project</div>
+ <h2 id="dialog-title">UGN Webplay</h2>
+ <p>A UGN Minecraft browser-play project. Visit its website or source repository for current compatibility and availability.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://webplay.universalgaming.us/">Visit website</a><a class="pill" href="https://github.com/Universal-Gaming/UGN-Webplay">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-webplay">Project directory</a></div>
+</template>
+<template id="mapart">
+ <div class="panorama" aria-hidden="true" style="--pos:30.2% 87.2%;--crop:345%"></div>
+ <div class="eyebrow">Minecraft · Creator tool</div>
+ <h2 id="dialog-title">UGN MapArt</h2>
+ <p>A UGN-themed MapartCraft fork for converting images to Minecraft map art, previewing block palettes and exporting supported map formats.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://mapart.universalgaming.us/index.html">Visit website</a><a class="pill" href="https://github.com/Universal-Gaming/UGN-mapart">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-mapart">Project directory</a></div>
+</template>
+<template id="mc-tools">
+ <div class="panorama" aria-hidden="true" style="--pos:39.0% 86.8%;--crop:345%"></div>
+ <div class="eyebrow">Minecraft · Upstream-based tools</div>
+ <h2 id="dialog-title">UGN MC Tools</h2>
+ <p>Minecraft Java data-pack generator source based on Misode&#39;s tooling.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://github.com/Universal-Gaming/UGN-MC-Tools">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-mc-tools">Project directory</a></div>
+</template>
+<template id="world-converter">
+ <div class="panorama" aria-hidden="true" style="--pos:24.8% 91.7%;--crop:345%"></div>
+ <div class="eyebrow">Minecraft · Upstream-based tool</div>
+ <h2 id="dialog-title">UGN World Converter</h2>
+ <p>Chunker-based Java and Bedrock world-conversion source. Consult upstream compatibility and back up worlds before conversion.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://github.com/Universal-Gaming/UGN-MC-World-Convertor">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-world-converter">Project directory</a></div>
+</template>
+<template id="luanti">
+ <div class="panorama" aria-hidden="true" style="--pos:57.3% 66.7%;--crop:345%"></div>
+ <div class="eyebrow">Engines &amp; creation · Upstream-based engine</div>
+ <h2 id="dialog-title">UGN Luanti</h2>
+ <p>Luanti voxel-game engine source (formerly Minetest), for moddable voxel games and worlds. Original Luanti contributors retain credit.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://github.com/Universal-Gaming/UGN-luanti">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-luanti">Project directory</a></div>
+</template>
+<template id="engine">
+ <div class="panorama" aria-hidden="true" style="--pos:36.4% 90.2%;--crop:345%"></div>
+ <div class="eyebrow">Engines &amp; creation · Early development</div>
+ <h2 id="dialog-title">UGN Engine</h2>
+ <p>A 2D and 3D game-engine and editor project derived from Orblit, aimed at scenes, playable projects and standalone exports. Verify current build availability on the project site.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://engine.universalgaming.us/">Visit website</a><a class="pill" href="https://github.com/Universal-Gaming/UGN-Engine">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-engine">Project directory</a></div>
+</template>
+<template id="web-engine">
+ <div class="panorama" aria-hidden="true" style="--pos:48.6% 99.1%;--crop:345%"></div>
+ <div class="eyebrow">Engines &amp; creation · Upstream-based engine</div>
+ <h2 id="dialog-title">UGN Web Engine</h2>
+ <p>PlayCanvas web graphics engine source for interactive 2D and 3D experiences using WebGPU and WebGL2.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://github.com/Universal-Gaming/UGN-web-engine">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-web-engine">Project directory</a></div>
+</template>
+<template id="blender">
+ <div class="panorama" aria-hidden="true" style="--pos:11.6% 95.7%;--crop:345%"></div>
+ <div class="eyebrow">Engines &amp; creation · Upstream-based 3D tools</div>
+ <h2 id="dialog-title">UGN Model Engine / Blender</h2>
+ <p>A Blender-based development project for modeling, rigging, animation, rendering and other 3D workflows. See the UGN site for the current development and download information.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://blender.universalgaming.us/">Visit website</a><a class="pill" href="https://github.com/Universal-Gaming/UGN-Blender">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-blender">Project directory</a></div>
+</template>
+<template id="blockbench">
+ <div class="panorama" aria-hidden="true" style="--pos:15.5% 94.6%;--crop:345%"></div>
+ <div class="eyebrow">Engines &amp; creation · Upstream-based editor</div>
+ <h2 id="dialog-title">UGN Blockbench</h2>
+ <p>Blockbench-based source for low-poly modeling and pixel-art textures, including game model formats.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://github.com/Universal-Gaming/UGN-blockbench">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-blockbench">Project directory</a></div>
+</template>
+<template id="paint">
+ <div class="panorama" aria-hidden="true" style="--pos:5.2% 99.1%;--crop:345%"></div>
+ <div class="eyebrow">Engines &amp; creation · Upstream-based editor</div>
+ <h2 id="dialog-title">UGN Paint</h2>
+ <p>miniPaint-based browser image-editor source with layers, filters and local editing tools.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://github.com/Universal-Gaming/UGN-Paint">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-paint">Project directory</a></div>
+</template>
+<template id="whiteboard">
+ <div class="panorama" aria-hidden="true" style="--pos:0.0% 100.0%;--crop:345%"></div>
+ <div class="eyebrow">Engines &amp; creation · Upstream-based editor</div>
+ <h2 id="dialog-title">UGN Whiteboard</h2>
+ <p>Excalidraw-based drawing and diagramming workspace source. See repository documentation for setup and capabilities.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://github.com/Universal-Gaming/UGN-Whiteboard">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-whiteboard">Project directory</a></div>
+</template>
+<template id="jspaint">
+ <div class="panorama" aria-hidden="true" style="--pos:0.0% 100.0%;--crop:345%"></div>
+ <div class="eyebrow">Engines &amp; creation · Upstream-based editor</div>
+ <h2 id="dialog-title">UGN JS Paint</h2>
+ <p>JS Paint-based web painting application source, with classic drawing tools and file support. The upstream project is credited in the repository.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://github.com/Universal-Gaming/UGN-JSPaint">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-jspaint">Project directory</a></div>
+</template>
+<template id="qr">
+ <div class="panorama" aria-hidden="true" style="--pos:0.0% 100.0%;--crop:345%"></div>
+ <div class="eyebrow">Engines &amp; creation · Upstream-based tool</div>
+ <h2 id="dialog-title">UGN QR Maker</h2>
+ <p>Source based on QR Code Styling, a customizable QR-code generation library.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://github.com/Universal-Gaming/UGN-QR-Maker">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-qr">Project directory</a></div>
+</template>
+<template id="circuit">
+ <div class="panorama" aria-hidden="true" style="--pos:90.1% 100.0%;--crop:345%"></div>
+ <div class="eyebrow">Engines &amp; creation · Upstream-based tool</div>
+ <h2 id="dialog-title">UGN Circuit</h2>
+ <p>CircuitJS1-based browser circuit simulation source for exploring electronic components and circuits.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://github.com/Universal-Gaming/UGN-Circuit">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-circuit">Project directory</a></div>
+</template>
+<template id="vscode">
+ <div class="panorama" aria-hidden="true" style="--pos:77.2% 0.0%;--crop:345%"></div>
+ <div class="eyebrow">Software &amp; AI · Upstream-based source</div>
+ <h2 id="dialog-title">UGN VS Code</h2>
+ <p>Code - OSS source for an extensible code editor, including editing, debugging and development workflows. Microsoft and the original contributors are credited in the repository.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://github.com/Universal-Gaming/UGN-vscode">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-vscode">Project directory</a></div>
+</template>
+<template id="ai-webui">
+ <div class="panorama" aria-hidden="true" style="--pos:100.0% 46.7%;--crop:345%"></div>
+ <div class="eyebrow">Software &amp; AI · Upstream-based source</div>
+ <h2 id="dialog-title">UGN AI WebUI</h2>
+ <p>Open WebUI-based self-hosted AI interface source, supporting local model and compatible API integrations described by the upstream project.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://github.com/Universal-Gaming/UGN-ai-webui">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-ai-webui">Project directory</a></div>
+</template>
+<template id="rust">
+ <div class="panorama" aria-hidden="true" style="--pos:100.0% 48.1%;--crop:345%"></div>
+ <div class="eyebrow">Software &amp; AI · Upstream source</div>
+ <h2 id="dialog-title">UGN Rust</h2>
+ <p>A copy of the Rust programming language source, including its compiler, libraries and documentation. Rust is the upstream project.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://github.com/Universal-Gaming/UGN-rust">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-rust">Project directory</a></div>
+</template>
+<template id="rea">
+ <div class="panorama" aria-hidden="true" style="--pos:100.0% 100.0%;--crop:345%"></div>
+ <div class="eyebrow">Software &amp; AI · Upstream-based source</div>
+ <h2 id="dialog-title">UGN REA</h2>
+ <p>REA (Reverse Engineer Anything) source for authorized software analysis and developer workflows. See upstream documentation and licensing.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://github.com/Universal-Gaming/UGN-REA">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-rea">Project directory</a></div>
+</template>
+<template id="os">
+ <div class="panorama" aria-hidden="true" style="--pos:100.0% 33.0%;--crop:345%"></div>
+ <div class="eyebrow">Software &amp; AI · Browser desktop</div>
+ <h2 id="dialog-title">UGN OS</h2>
+ <p>A daedalOS-based browser desktop environment with windowed applications and file management.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://os.universalgaming.us/">Visit website</a><a class="pill" href="https://github.com/Universal-Gaming/UGN-OS">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-os">Project directory</a></div>
+</template>
+<template id="it-tools">
+ <div class="panorama" aria-hidden="true" style="--pos:100.0% 29.3%;--crop:345%"></div>
+ <div class="eyebrow">Software &amp; AI · Upstream-based tools</div>
+ <h2 id="dialog-title">UGN IT Tools</h2>
+ <p>IT-Tools-based collection of browser utilities for developers and technical teams.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://github.com/Universal-Gaming/UGN-it-tools">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-it-tools">Project directory</a></div>
+</template>
+<template id="cloud">
+ <div class="panorama" aria-hidden="true" style="--pos:65.8% 4.0%;--crop:345%"></div>
+ <div class="eyebrow">Software &amp; AI · Upstream-based source</div>
+ <h2 id="dialog-title">UGN Cloud</h2>
+ <p>Puter-based web operating environment and cloud application source. The repository documents the upstream platform and setup.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://github.com/Universal-Gaming/UGN-Cloud">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-cloud">Project directory</a></div>
+</template>
+<template id="homedroid">
+ <div class="panorama" aria-hidden="true" style="--pos:91.4% 80.9%;--crop:345%"></div>
+ <div class="eyebrow">Infrastructure · Android beta</div>
+ <h2 id="dialog-title">UGN Home / Homedroid</h2>
+ <p>Turn an old Android phone into a self-hosted home-server environment, with storage, media and service-management features. Follow beta setup guidance.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://github.com/Universal-Gaming/UGN-Homedroid/releases">Release archive</a><a class="pill" href="https://github.com/Universal-Gaming/UGN-Homedroid">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-homedroid">Project directory</a></div>
+</template>
+<template id="serverkit">
+ <div class="panorama" aria-hidden="true" style="--pos:32.3% 3.2%;--crop:345%"></div>
+ <div class="eyebrow">Infrastructure · Deployment toolkit</div>
+ <h2 id="dialog-title">UGN ServerKit</h2>
+ <p>Bootable USB deployment toolkit for Rocky Linux, Pterodactyl, Wings, Docker and hosting infrastructure provisioning.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://github.com/Universal-Gaming/Serverkit">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-serverkit">Project directory</a></div>
+</template>
+<template id="dirttown">
+ <div class="panorama" aria-hidden="true" style="--pos:44.0% 92.2%;--crop:345%"></div>
+ <div class="eyebrow">Games &amp; worlds · Upstream-based mod tool</div>
+ <h2 id="dialog-title">Dirt Town Launcher</h2>
+ <p>A launcher repository for installing Dirt Town mods. Requires the separate Steam game; consult the source for installation and upstream details.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://github.com/Universal-Gaming/UGN-dirttown-launcher">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-dirttown">Project directory</a></div>
+</template>
+<template id="media">
+ <div class="panorama" aria-hidden="true" style="--pos:94.7% 90.9%;--crop:345%"></div>
+ <div class="eyebrow">Media &amp; community · Interactive archive</div>
+ <h2 id="dialog-title">UGN Media</h2>
+ <p>A cinematic browser video archive with UGN YouTube uploads and saved livestream replays, presented through an interactive media library.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://media.universalgaming.us/">Visit website</a><a class="pill" href="https://github.com/Universal-Gaming/UGN-Media">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-media">Project directory</a></div>
+</template>
+<template id="radio">
+ <div class="panorama" aria-hidden="true" style="--pos:86.0% 4.6%;--crop:345%"></div>
+ <div class="eyebrow">Media &amp; community · Internet radio</div>
+ <h2 id="dialog-title">UGN Radio</h2>
+ <p>An interactive internet radio platform using station discovery and supported audio streams, with a cosmic-themed receiver.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://radio.universalgaming.us/">Visit website</a><a class="pill" href="https://github.com/Universal-Gaming/UGN-Radio">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-radio">Project directory</a></div>
+</template>
+<template id="discord">
+ <div class="panorama" aria-hidden="true" style="--pos:100.0% 43.8%;--crop:345%"></div>
+ <div class="eyebrow">Media &amp; community · Development project</div>
+ <h2 id="dialog-title">UGN Discord</h2>
+ <p>UGN&#39;s Rust-based Discord-style communications project. Current features and availability are documented separately; the announcement test repository is linked for context.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://chat.universalgaming.us/index.html">Visit website</a><a class="pill" href="https://github.com/Universal-Gaming/UGN-Discord">GitHub · UGN-Discord</a><a class="pill" href="https://github.com/Universal-Gaming/UGN-Discord-Test">GitHub · UGN-Discord-Test</a></div>
+ <div><a class="seo-page-link" href="/games/#project-discord">Project directory</a></div>
+</template>
+<template id="communities">
+ <div class="panorama" aria-hidden="true" style="--pos:98.4% 52.7%;--crop:345%"></div>
+ <div class="eyebrow">Media &amp; community · In development</div>
+ <h2 id="dialog-title">UGN Communities</h2>
+ <p>A community-platform project for gaming groups and creators. Chat, voice, video and community tools are development goals; the public site has the latest preview details and owner guidance.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://communities.universalgaming.us/">Visit website</a><a class="pill" href="https://github.com/Universal-Gaming/UGN-Communities-Website">GitHub · UGN-Communities-Website</a><a class="pill" href="https://github.com/Universal-Gaming/UGN-Communities-Docs">GitHub · UGN-Communities-Docs</a></div>
+ <div><a class="seo-page-link" href="/games/#project-communities">Project directory</a></div>
+</template>
+<template id="fbnc">
+ <div class="panorama" aria-hidden="true" style="--pos:0.0% 5.3%;--crop:345%"></div>
+ <div class="eyebrow">Media &amp; community · Partner network</div>
+ <h2 id="dialog-title">FBNC</h2>
+ <p>Fractured Bedrock Network Connection helps participating Minecraft communities connect Bedrock players across servers. Visit FBNC for joining and community information.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://joinfbnc.com/">Visit website</a><a class="pill" href="https://discord.gg/ynDCvnUdwy">Discord</a></div>
+ <div><a class="seo-page-link" href="/games/#project-fbnc">Project directory</a></div>
+</template>
+<template id="links">
+ <div class="panorama" aria-hidden="true" style="--pos:63.6% 70.7%;--crop:345%"></div>
+ <div class="eyebrow">Network · Project directory</div>
+ <h2 id="dialog-title">UGN Links</h2>
+ <p>The official UGN ecosystem directory for websites, games, software, community links and public repositories.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://projects.universalgaming.us/">Visit website</a><a class="pill" href="https://github.com/Universal-Gaming/UGN-Links">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-links">Project directory</a></div>
+</template>
+<template id="portfolio">
+ <div class="panorama" aria-hidden="true" style="--pos:71.6% 99.6%;--crop:345%"></div>
+ <div class="eyebrow">Network · Portfolio website</div>
+ <h2 id="dialog-title">UGN Developer Portfolio</h2>
+ <p>The UGN developer portfolio, highlighting independently maintained projects and development work.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://about.universalgaming.us/">Visit website</a><a class="pill" href="https://github.com/Universal-Gaming/UGN">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-portfolio">Project directory</a></div>
+</template>
+<template id="ventures">
+ <div class="panorama" aria-hidden="true" style="--pos:81.9% 100.0%;--crop:345%"></div>
+ <div class="eyebrow">Network · Project showcase</div>
+ <h2 id="dialog-title">UGN Ventures</h2>
+ <p>A showcase for Universal Gaming Network&#39;s gaming, technology and creator-project ecosystem.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://ventures.universalgaming.us/">Visit website</a><a class="pill" href="https://github.com/Universal-Gaming/Ventures">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-ventures">Project directory</a></div>
+</template>
+<template id="tysscat">
+ <div class="panorama" aria-hidden="true" style="--pos:100.0% 100.0%;--crop:345%"></div>
+ <div class="eyebrow">Media &amp; community · Automotive showcase</div>
+ <h2 id="dialog-title">TYSSCAT</h2>
+ <p>An interactive vehicle showcase centered on a 2017 Dodge Charger Daytona 392, with a gallery and project features.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://tysscat.universalgaming.us/">Visit website</a><a class="pill" href="https://github.com/Universal-Gaming/tysscat">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-tysscat">Project directory</a></div>
+</template>
+<template id="pages">
+ <div class="panorama" aria-hidden="true" style="--pos:75.4% 100.0%;--crop:345%"></div>
+ <div class="eyebrow">Infrastructure · Repository placeholder</div>
+ <h2 id="dialog-title">UGN Pages</h2>
+ <p>A public repository intended for hosting websites. No standalone published application is documented in its README.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://github.com/Universal-Gaming/UGN-Pages">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-pages">Project directory</a></div>
+</template>
+<template id="selfhosted">
+ <div class="panorama" aria-hidden="true" style="--pos:53.3% 0.0%;--crop:345%"></div>
+ <div class="eyebrow">Reference libraries · Upstream reference</div>
+ <h2 id="dialog-title">Awesome Selfhosted</h2>
+ <p>A curated upstream directory of self-hostable free software and web applications, available through the UGN GitHub account.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://github.com/Universal-Gaming/awesome-selfhosted">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-selfhosted">Project directory</a></div>
+</template>
+<template id="worldmonitor">
+ <div class="panorama" aria-hidden="true" style="--pos:63.5% 0.0%;--crop:345%"></div>
+ <div class="eyebrow">Reference libraries · Upstream reference</div>
+ <h2 id="dialog-title">World Monitor</h2>
+ <p>A public copy of the World Monitor news and situational-awareness dashboard source. It is not the official World Monitor service.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://github.com/Universal-Gaming/worldmonitor">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-worldmonitor">Project directory</a></div>
+</template>
+<template id="games-library">
+ <div class="panorama" aria-hidden="true" style="--pos:41.5% 0.0%;--crop:345%"></div>
+ <div class="eyebrow">Reference libraries · Upstream archive</div>
+ <h2 id="dialog-title">Games on GitHub</h2>
+ <p>An archived upstream community collection of open-source games and game-development resources.</p>
+ <div class="foot-actions project-actions"><a class="pill lime" href="https://github.com/Universal-Gaming/games">GitHub</a></div>
+ <div><a class="seo-page-link" href="/games/#project-games-library">Project directory</a></div>
 </template>
 <script>
 (()=>{
@@ -568,6 +997,549 @@ const landmarks=[
  ['games','Game district',716,518,254,150,'All games'],
  ['weather','Substation',736,99,194,102,'Weather & visibility']
 ];
+// Public project buildings, pinned to the existing artwork (1200 × 751 reference view).
+const projectBuildings=[
+ [
+  "about",
+  "UGN Studios",
+  604,
+  230,
+  "Network",
+  "Studio website",
+  "UGN-Studios",
+  "Interactive UGN City, the public studio portfolio and its news and project information."
+ ],
+ [
+  "minecraft",
+  "Universal SMP",
+  861,
+  230,
+  "Games & worlds",
+  "Minecraft network",
+  "",
+  "Java and Bedrock crossplay survival community, custom biomes, building and cooperative adventures."
+ ],
+ [
+  "extinction",
+  "Project: Extinction",
+  320,
+  409,
+  "Games & worlds",
+  "In development",
+  "Project-Extinction-",
+  "An original open-world survival game in development, set in a devastated New York City. Follow the planned exploration, scavenging and cooperative survival systems."
+ ],
+ [
+  "craft",
+  "UGN Craft",
+  345,
+  209,
+  "Games & worlds",
+  "Active preview",
+  "UGN-Craft UGN-Craft-Website",
+  "An original voxel sandbox for web browsers and Discord Activities, with exploration, building, crafting and survival. Multiplayer is under ongoing development."
+ ],
+ [
+  "extinction-map",
+  "Project: Extinction — NYC Map",
+  390,
+  422,
+  "Games & worlds",
+  "WebGPU preview",
+  "UGN-Project-Extintion-Map",
+  "A separate interactive New York geography explorer built on the MIT-licensed Slop New York engine; street-level coverage across the five boroughs remains in development."
+ ],
+ [
+  "meridian",
+  "Meridian City",
+  247,
+  446,
+  "Games & worlds",
+  "Windows preview",
+  "Meridian-City",
+  "Original open-world game development preview built with UGN Engine. A standalone Windows x64 preview is available; production features and performance acceptance remain unfinished."
+ ],
+ [
+  "cosmic",
+  "Cosmic Deception",
+  713,
+  460,
+  "Games & worlds",
+  "Windows preview",
+  "Cosmic-Deception",
+  "Original social-deduction game built using UGN Engine. Offline practice is available in the preview; online play requires a separate dedicated server."
+ ],
+ [
+  "tank",
+  "UGN Tank",
+  128,
+  323,
+  "Games & worlds",
+  "Browser experience",
+  "UGN-Tank",
+  "An interactive 3D aquarium studio with customizable tanks, stylized aquatic creatures, decorations, camera controls and local saves."
+ ],
+ [
+  "emulator",
+  "UGN Emulator",
+  665,
+  540,
+  "Games & worlds",
+  "Browser experience",
+  "UGN-Emulator",
+  "A console-emulation museum with a homebrew library and a searchable title index. Use legally held local game files for other titles; the index is not a hosted commercial game library."
+ ],
+ [
+  "gta-guide",
+  "UGN GTA VI Guide",
+  825,
+  468,
+  "Games & worlds",
+  "Independent fan guide",
+  "GTA-6-Guide",
+  "A fan-made game companion with schematic map, mission tracking, collectibles, notes and local progress backups. Not an official Rockstar product."
+ ],
+ [
+  "port-meridian",
+  "Port Meridian",
+  794,
+  523,
+  "Games & worlds",
+  "Browser sandbox",
+  "UGN-Grandtheftauto",
+  "UGN's independently licensed original city sandbox, included alongside a separate map research project. Explore the original city without GTA IV files."
+ ],
+ [
+  "drive",
+  "UGN Drive",
+  1189,
+  630,
+  "Games & worlds",
+  "Development repository",
+  "UGN-Drive",
+  "A Three.js and WebGL2 browser-engine repository related to interactive driving and city-scale game development. See its source for current scope and upstream credit."
+ ],
+ [
+  "elements",
+  "UGN Elements",
+  408,
+  77,
+  "Games & worlds",
+  "Upstream-based project",
+  "UGN-Elements",
+  "A falling-sand cellular simulation codebase based on Sandspiel, using Rust, WebAssembly and WebGL."
+ ],
+ [
+  "shooter",
+  "UGN Shooter",
+  1040,
+  225,
+  "Games & worlds",
+  "Upstream-based project",
+  "UGN-Shooter",
+  "A browser 3D shooter-engine codebase based on BananaBread and Cube 2. The inherited upstream project is no longer actively maintained; see the repository for status."
+ ],
+ [
+  "rustcraft",
+  "UGN Rustcraft",
+  607,
+  519,
+  "Games & worlds",
+  "Upstream-based project",
+  "UGN-rustcraft",
+  "Rustcraft-based voxel survival sandbox source, with Bevy, procedural worlds and multiplayer systems inherited from the upstream project."
+ ],
+ [
+  "launcher",
+  "UGN Rust Launcher",
+  997,
+  359,
+  "Minecraft",
+  "Experimental preview",
+  "UGN-Rust-Launcher UGN-Launcher",
+  "A native Rust Minecraft-compatible client and launcher project. Microsoft/Minecraft game authorization and full gameplay acceptance are not yet confirmed; check the official page for current testing downloads."
+ ],
+ [
+  "bedrock",
+  "UGN Java (UGN Bedrock)",
+  928,
+  413,
+  "Minecraft",
+  "Browser client",
+  "UGN-Bedrock",
+  "A browser-first Java-compatible Minecraft client project using open-source PrismarineJS ecosystem technology. Consult the site for supported versions."
+ ],
+ [
+  "webplay",
+  "UGN Webplay",
+  1112,
+  429,
+  "Minecraft",
+  "Browser project",
+  "UGN-Webplay",
+  "A UGN Minecraft browser-play project. Visit its website or source repository for current compatibility and availability."
+ ],
+ [
+  "mapart",
+  "UGN MapArt",
+  431,
+  606,
+  "Minecraft",
+  "Creator tool",
+  "UGN-mapart",
+  "A UGN-themed MapartCraft fork for converting images to Minecraft map art, previewing block palettes and exporting supported map formats."
+ ],
+ [
+  "mc-tools",
+  "UGN MC Tools",
+  506,
+  604,
+  "Minecraft",
+  "Upstream-based tools",
+  "UGN-MC-Tools",
+  "Minecraft Java data-pack generator source based on Misode's tooling."
+ ],
+ [
+  "world-converter",
+  "UGN World Converter",
+  385,
+  634,
+  "Minecraft",
+  "Upstream-based tool",
+  "UGN-MC-World-Convertor",
+  "Chunker-based Java and Bedrock world-conversion source. Consult upstream compatibility and back up worlds before conversion."
+ ],
+ [
+  "luanti",
+  "UGN Luanti",
+  662,
+  479,
+  "Engines & creation",
+  "Upstream-based engine",
+  "UGN-luanti",
+  "Luanti voxel-game engine source (formerly Minetest), for moddable voxel games and worlds. Original Luanti contributors retain credit."
+ ],
+ [
+  "engine",
+  "UGN Engine",
+  484,
+  625,
+  "Engines & creation",
+  "Early development",
+  "UGN-Engine",
+  "A 2D and 3D game-engine and editor project derived from Orblit, aimed at scenes, playable projects and standalone exports. Verify current build availability on the project site."
+ ],
+ [
+  "web-engine",
+  "UGN Web Engine",
+  588,
+  680,
+  "Engines & creation",
+  "Upstream-based engine",
+  "UGN-web-engine",
+  "PlayCanvas web graphics engine source for interactive 2D and 3D experiences using WebGPU and WebGL2."
+ ],
+ [
+  "blender",
+  "UGN Model Engine / Blender",
+  273,
+  659,
+  "Engines & creation",
+  "Upstream-based 3D tools",
+  "UGN-Blender",
+  "A Blender-based development project for modeling, rigging, animation, rendering and other 3D workflows. See the UGN site for the current development and download information."
+ ],
+ [
+  "blockbench",
+  "UGN Blockbench",
+  306,
+  652,
+  "Engines & creation",
+  "Upstream-based editor",
+  "UGN-blockbench",
+  "Blockbench-based source for low-poly modeling and pixel-art textures, including game model formats."
+ ],
+ [
+  "paint",
+  "UGN Paint",
+  218,
+  680,
+  "Engines & creation",
+  "Upstream-based editor",
+  "UGN-Paint",
+  "miniPaint-based browser image-editor source with layers, filters and local editing tools."
+ ],
+ [
+  "whiteboard",
+  "UGN Whiteboard",
+  169,
+  707,
+  "Engines & creation",
+  "Upstream-based editor",
+  "UGN-Whiteboard",
+  "Excalidraw-based drawing and diagramming workspace source. See repository documentation for setup and capabilities."
+ ],
+ [
+  "jspaint",
+  "UGN JS Paint",
+  118,
+  703,
+  "Engines & creation",
+  "Upstream-based editor",
+  "UGN-JSPaint",
+  "JS Paint-based web painting application source, with classic drawing tools and file support. The upstream project is credited in the repository."
+ ],
+ [
+  "qr",
+  "UGN QR Maker",
+  70,
+  711,
+  "Engines & creation",
+  "Upstream-based tool",
+  "UGN-QR-Maker",
+  "Source based on QR Code Styling, a customizable QR-code generation library."
+ ],
+ [
+  "circuit",
+  "UGN Circuit",
+  942,
+  709,
+  "Engines & creation",
+  "Upstream-based tool",
+  "UGN-Circuit",
+  "CircuitJS1-based browser circuit simulation source for exploring electronic components and circuits."
+ ],
+ [
+  "vscode",
+  "UGN VS Code",
+  832,
+  57,
+  "Software & AI",
+  "Upstream-based source",
+  "UGN-vscode",
+  "Code - OSS source for an extensible code editor, including editing, debugging and development workflows. Microsoft and the original contributors are credited in the repository."
+ ],
+ [
+  "ai-webui",
+  "UGN AI WebUI",
+  1090,
+  355,
+  "Software & AI",
+  "Upstream-based source",
+  "UGN-ai-webui",
+  "Open WebUI-based self-hosted AI interface source, supporting local model and compatible API integrations described by the upstream project."
+ ],
+ [
+  "rust",
+  "UGN Rust",
+  1136,
+  364,
+  "Software & AI",
+  "Upstream source",
+  "UGN-rust",
+  "A copy of the Rust programming language source, including its compiler, libraries and documentation. Rust is the upstream project."
+ ],
+ [
+  "rea",
+  "UGN REA",
+  1034,
+  693,
+  "Software & AI",
+  "Upstream-based source",
+  "UGN-REA",
+  "REA (Reverse Engineer Anything) source for authorized software analysis and developer workflows. See upstream documentation and licensing."
+ ],
+ [
+  "os",
+  "UGN OS",
+  1074,
+  270,
+  "Software & AI",
+  "Browser desktop",
+  "UGN-OS",
+  "A daedalOS-based browser desktop environment with windowed applications and file management."
+ ],
+ [
+  "it-tools",
+  "UGN IT Tools",
+  1136,
+  247,
+  "Software & AI",
+  "Upstream-based tools",
+  "UGN-it-tools",
+  "IT-Tools-based collection of browser utilities for developers and technical teams."
+ ],
+ [
+  "cloud",
+  "UGN Cloud",
+  735,
+  90,
+  "Software & AI",
+  "Upstream-based source",
+  "UGN-Cloud",
+  "Puter-based web operating environment and cloud application source. The repository documents the upstream platform and setup."
+ ],
+ [
+  "homedroid",
+  "UGN Home / Homedroid",
+  953,
+  567,
+  "Infrastructure",
+  "Android beta",
+  "UGN-Homedroid",
+  "Turn an old Android phone into a self-hosted home-server environment, with storage, media and service-management features. Follow beta setup guidance."
+ ],
+ [
+  "serverkit",
+  "UGN ServerKit",
+  449,
+  85,
+  "Infrastructure",
+  "Deployment toolkit",
+  "Serverkit",
+  "Bootable USB deployment toolkit for Rocky Linux, Pterodactyl, Wings, Docker and hosting infrastructure provisioning."
+ ],
+ [
+  "dirttown",
+  "Dirt Town Launcher",
+  549,
+  637,
+  "Games & worlds",
+  "Upstream-based mod tool",
+  "UGN-dirttown-launcher",
+  "A launcher repository for installing Dirt Town mods. Requires the separate Steam game; consult the source for installation and upstream details."
+ ],
+ [
+  "media",
+  "UGN Media",
+  981,
+  629,
+  "Media & community",
+  "Interactive archive",
+  "UGN-Media",
+  "A cinematic browser video archive with UGN YouTube uploads and saved livestream replays, presented through an interactive media library."
+ ],
+ [
+  "radio",
+  "UGN Radio",
+  907,
+  94,
+  "Media & community",
+  "Internet radio",
+  "UGN-Radio",
+  "An interactive internet radio platform using station discovery and supported audio streams, with a cosmic-themed receiver."
+ ],
+ [
+  "discord",
+  "UGN Discord",
+  1166,
+  337,
+  "Media & community",
+  "Development project",
+  "UGN-Discord UGN-Discord-Test",
+  "UGN's Rust-based Discord-style communications project. Current features and availability are documented separately; the announcement test repository is linked for context."
+ ],
+ [
+  "communities",
+  "UGN Communities",
+  1012,
+  392,
+  "Media & community",
+  "In development",
+  "UGN-Communities-Website UGN-Communities-Docs",
+  "A community-platform project for gaming groups and creators. Chat, voice, video and community tools are development goals; the public site has the latest preview details and owner guidance."
+ ],
+ [
+  "fbnc",
+  "FBNC",
+  162,
+  98,
+  "Media & community",
+  "Partner network",
+  "",
+  "Fractured Bedrock Network Connection helps participating Minecraft communities connect Bedrock players across servers. Visit FBNC for joining and community information."
+ ],
+ [
+  "links",
+  "UGN Links",
+  716,
+  504,
+  "Network",
+  "Project directory",
+  "UGN-Links",
+  "The official UGN ecosystem directory for websites, games, software, community links and public repositories."
+ ],
+ [
+  "portfolio",
+  "UGN Developer Portfolio",
+  784,
+  683,
+  "Network",
+  "Portfolio website",
+  "UGN",
+  "The UGN developer portfolio, highlighting independently maintained projects and development work."
+ ],
+ [
+  "ventures",
+  "UGN Ventures",
+  872,
+  692,
+  "Network",
+  "Project showcase",
+  "Ventures",
+  "A showcase for Universal Gaming Network's gaming, technology and creator-project ecosystem."
+ ],
+ [
+  "tysscat",
+  "TYSSCAT",
+  1099,
+  690,
+  "Media & community",
+  "Automotive showcase",
+  "tysscat",
+  "An interactive vehicle showcase centered on a 2017 Dodge Charger Daytona 392, with a gallery and project features."
+ ],
+ [
+  "pages",
+  "UGN Pages",
+  816,
+  706,
+  "Infrastructure",
+  "Repository placeholder",
+  "UGN-Pages",
+  "A public repository intended for hosting websites. No standalone published application is documented in its README."
+ ],
+ [
+  "selfhosted",
+  "Awesome Selfhosted",
+  628,
+  21,
+  "Reference libraries",
+  "Upstream reference",
+  "awesome-selfhosted",
+  "A curated upstream directory of self-hostable free software and web applications, available through the UGN GitHub account."
+ ],
+ [
+  "worldmonitor",
+  "World Monitor",
+  715,
+  32,
+  "Reference libraries",
+  "Upstream reference",
+  "worldmonitor",
+  "A public copy of the World Monitor news and situational-awareness dashboard source. It is not the official World Monitor service."
+ ],
+ [
+  "games-library",
+  "Games on GitHub",
+  528,
+  35,
+  "Reference libraries",
+  "Upstream archive",
+  "games",
+  "An archived upstream community collection of open-source games and game-development resources."
+ ]
+];
 const stories={
  biomes:['Universal Gaming','Build in a custom biome','Scout a spot with friends, claim your land and turn it into a base. Custom furniture, plushies and decorative items give you more ways to make each room your own.','minecraft','Server details'],
  survival:['Project: Extinction','Every supply run counts','The plan is to give every trip a trade-off. Search a pharmacy for medicine, check a police station for equipment or head straight home with what you have. A full backpack is worth little if the horde cuts off your route.','extinction','View project'],
@@ -658,10 +1630,12 @@ if('requestVideoFrameCallback' in video){
 }
 follow(0);
 // The larger city is a separate image. Camera controls only move the map viewport.
-const cityButtons=landmarks.map(([id,name,x,y,w,h,detail])=>{
- const btn=pin(plane,id,name,['extinction','minecraft','about'].includes(id));
+const directoryResults=byId('directory-results'), projectSearch=byId('project-search'), projectCategory=byId('project-category'), projectCount=byId('project-count');
+const featureIds=['about','minecraft','extinction','craft'];
+const cityButtons=projectBuildings.map(([id,name,x,y,category,detail,repos,description])=>{
+ const btn=pin(plane,id,name,featureIds.includes(id));
  const option=document.createElement('button');option.type='button';option.textContent=name;
- const sub=document.createElement('small');sub.textContent=detail;option.append(sub);list.append(option);
+ const sub=document.createElement('small');sub.textContent=category+' · '+detail;option.append(sub);directoryResults.append(option);
  option.addEventListener('click',()=>{
   toggleDirectory(false);zoom=Math.max(zoom,1.04);
   const k=scale();ox=view.clientWidth/2-x*k;oy=view.clientHeight/2-y*k;
@@ -674,8 +1648,17 @@ const cityButtons=landmarks.map(([id,name,x,y,w,h,detail])=>{
    ox=view.clientWidth/2-x*scale();oy=view.clientHeight/2-y*scale();renderCity()
   }
  });
- return {btn,x,y,w,h};
+ return {btn,x,y,option,category,search:[name,category,detail,repos,description].join(' ').toLowerCase()};
 });
+function filterDirectory(){
+ const query=projectSearch.value.trim().toLowerCase(),category=projectCategory.value;
+ let shown=0;
+ for(const p of cityButtons){p.option.hidden=Boolean((category&&category!==p.category)||(query&&!p.search.includes(query)));if(!p.option.hidden)shown++}
+ projectCount.textContent=shown+' of '+cityButtons.length+' project buildings'+(shown?'':' — try another search.');
+}
+projectSearch.addEventListener('input',filterDirectory);
+projectCategory.addEventListener('change',filterDirectory);
+filterDirectory();
 let zoom=1,ox=0,oy=0;
 function scale(){return Math.max(view.clientWidth/1200,view.clientHeight/751)*zoom}
 function renderCity(){
@@ -683,12 +1666,13 @@ function renderCity(){
  const k=scale(),w=1200*k,h=751*k,W=view.clientWidth,H=view.clientHeight;
  ox=w<W?(W-w)/2:clamp(ox,W-w,0);oy=h<H?(H-h)/2:clamp(oy,H-h,0);
  plane.style.width=w+'px';plane.style.height=h+'px';plane.style.transform='translate3d('+ox+'px,'+oy+'px,0)';
- for(const {btn,x,y,w:width,h:height} of cityButtons){
-  const cx=x*k+ox,cy=(y-height*.09)*k+oy;
-  locate(btn,x*k,y*k,Math.max(36,width*k),Math.max(36,height*k));
+ for(const {btn,x,y} of cityButtons){
+  const cx=x*k+ox,cy=y*k+oy;
+  const hit=clamp(27*k,26,38);
+  locate(btn,x*k,y*k,hit,hit);
   btn.style.setProperty('--shift',(clamp(cx,80,W-80)-cx)+'px');
   btn.classList.toggle('low',cy<100);
-  btn.classList.toggle('named',k>.63&&cx>40&&cx<W-40&&['extinction','minecraft','about'].includes(btn.dataset.dialog));
+  btn.classList.toggle('named',k>.75&&cx>64&&cx<W-64&&featureIds.includes(btn.dataset.dialog));
  }
 }
 function resetCity(){
@@ -696,12 +1680,19 @@ function resetCity(){
 }
 function zoomBy(f,x=view.clientWidth/2,y=view.clientHeight/2){
  const old=zoom,fit=Math.min(view.clientWidth/1200,view.clientHeight/751)/Math.max(view.clientWidth/1200,view.clientHeight/751);
- zoom=clamp(zoom*f,fit,3);ox=x-(x-ox)*zoom/old;oy=y-(y-oy)*zoom/old;renderCity()
+ zoom=clamp(zoom*f,fit,4);ox=x-(x-ox)*zoom/old;oy=y-(y-oy)*zoom/old;renderCity()
 }
 function toggleDirectory(state){list.hidden=!state;directory.setAttribute('aria-expanded',state)}
 directory.onclick=()=>toggleDirectory(list.hidden);
 byId('enter').onclick=()=>{city.showModal();toggleDirectory(false);resetCity();view.focus({preventScroll:true})};
 byId('leave').onclick=()=>city.close();
+document.addEventListener('click',e=>{
+ if(!e.target.closest('#open-project-city'))return;
+ modal.close();
+ if(!city.open)byId('enter').click();
+ toggleDirectory(true);
+ directory.focus({preventScroll:true});
+});
 byId('plus').onclick=()=>zoomBy(1.28);
 byId('minus').onclick=()=>zoomBy(1/1.28);
 byId('reset').onclick=resetCity;
