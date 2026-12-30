@@ -6,11 +6,11 @@ For hosting, upload index.html and the entire assets folder to your static host.
 
 The page contains HTML, CSS and plain JavaScript. The video uses local files.
 Use Explore City to open the illustrated map, drag to pan, and zoom with the
-wheel, pinch, or plus and minus buttons. The directory lists all 14 locations.
+wheel, pinch, or plus and minus buttons. The searchable directory lists 54 public project destinations; companion repositories share a building.
 Keyboard controls include Tab, Enter, arrow keys, +, - and Escape.
 
 Editing tips
-- In index.html, search for landmarks to change map locations.
+- In index.html, search for projectBuildings to change project locations. Maintain the corresponding project detail templates and crawlable games/index.html directory. Original cinematic hotspots remain in landmarks and heroBuildings.
 - The stories object and HTML templates hold the popup text.
 - The Minecraft template contains both the displayed and copied values.
   Update both occurrences of play.universalgaming.us or 19132 if they change.
