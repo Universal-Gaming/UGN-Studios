@@ -1,0 +1,10 @@
+/* Studio visitor display and analytics preferences. */
+.studio-metrics{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#f4f6fa;font:600 12px/1.2 'Inter Tight',Arial,sans-serif}
+.studio-metrics .visitor-counter{display:inline-flex;align-items:center;gap:6px;min-height:25px;padding:4px 8px;border:1px solid #526077;border-radius:7px;background:#0f1626de;white-space:nowrap}
+.studio-metrics .visitor-counter img{height:18px;width:auto;max-width:140px;display:block}
+.studio-metrics [hidden]{display:none!important}
+.studio-metrics #ugn-analytics-settings{font:inherit!important;padding:4px!important;text-underline-offset:3px;opacity:.88}
+.studio-metrics.home-metrics{position:fixed;top:max(66px,calc(79 * var(--u)));left:clamp(20px,3vw,64px);z-index:6}
+.studio-metrics.footer-metrics{margin-top:18px}
+@media(max-width:760px){.studio-metrics.home-metrics{top:60px;left:15px;gap:7px;font-size:11px}.hero-stage{top:90px}}
+@media(max-height:500px){.studio-metrics.home-metrics{top:44px;left:12px}.hero-stage{top:74px}}
