@@ -1570,18 +1570,18 @@ function pin(parent,id,title,named){
 // Camera displacement sampled from the supplied film at 12 Hz, in 960 × 540 coordinates.
 const drift=[[0, 0], [-2.0, -9.7], [-5.4, -23.5], [-7.5, -33.4], [-10.7, -47.1], [-12.8, -57.2], [-15.9, -71.2], [-17.9, -81.4], [-20.9, -95.5], [-22.8, -106.0], [-25.8, -120.3], [-27.6, -131.2], [-30.4, -145.7], [-32.0, -156.8], [-34.7, -171.7], [-36.4, -182.8], [-39.0, -197.8], [-40.5, -209.0], [-43.0, -223.7], [-44.6, -234.8], [-47.1, -249.5], [-48.6, -260.5], [-51.0, -275.0], [-52.5, -285.7], [-54.4, -300.2], [-55.8, -310.8], [-57.7, -325.0], [-58.9, -335.4], [-60.9, -349.3], [-62.1, -359.5], [-64.4, -373.1], [-65.7, -383.0], [-67.7, -396.4], [-68.8, -405.9], [-70.9, -418.7], [-72.1, -427.8], [-73.9, -440.2], [-75.0, -449.0], [-76.9, -460.7], [-77.8, -468.9], [-79.4, -479.9], [-80.4, -487.6], [-81.8, -497.5], [-82.6, -504.7], [-83.9, -513.8], [-84.8, -520.4], [-85.8, -528.6], [-86.6, -534.6], [-87.8, -542.2], [-88.6, -547.7], [-89.6, -554.2], [-90.3, -559.0], [-91.2, -564.8], [-91.6, -568.7], [-92.3, -573.6], [-92.6, -576.8], [-93.0, -580.6], [-93.5, -583.1], [-93.7, -586.0], [-93.9, -587.9]];
 const heroBuildings=[
- ['coop','Harbour',125,310,109,83],
- ['minecraft','Universal Gaming',325,330,92,139],
- ['games','Our games',489,282,100,128],
- ['biomes','Biodome',423,414,97,109],
+ ['tank','UGN Tank',125,310,109,83],
+ ['minecraft','Universal SMP',325,330,92,139],
+ ['links','UGN Links',489,282,100,128],
+ ['craft','UGN Craft',423,414,97,109],
  ['extinction','Project: Extinction',587,389,132,130],
- ['join','Studio campus',758,198,136,90],
- ['energy','Wind farm',854,376,116,164],
- ['gear','Workshop',231,625,112,88],
- ['survival','Supply depot',469,597,105,77],
- ['about','Studio HQ',545,805,175,145],
- ['bosses','Power station',882,833,135,155]
-].map(([id,name,x,y,w,h])=>({id,x,y,w,h,button:pin(anchorLayer,id,name,['minecraft','extinction','about'].includes(id))}));
+ ['communities','UGN Communities',758,198,136,90],
+ ['circuit','UGN Circuit',854,376,116,164],
+ ['engine','UGN Engine',231,625,112,88],
+ ['shooter','UGN Shooter',469,597,105,77],
+ ['about','UGN Studios',545,805,175,145],
+ ['serverkit','UGN ServerKit',882,833,135,155]
+].map(([id,name,x,y,w,h])=>({id,x,y,w,h,button:pin(anchorLayer,id,name,['minecraft','extinction','about','craft'].includes(id))}));
 function locate(btn,x,y,w,h){
  btn.style.left=x+'px';btn.style.top=y+'px';btn.style.width=w+'px';btn.style.height=h+'px';
  btn.style.setProperty('--shift',clamp(x,Math.min(innerWidth/2,81),Math.max(innerWidth/2,innerWidth-81))-x+'px');
@@ -1602,10 +1602,10 @@ function follow(t){
   const top=cy-h*k*.35;
   // On portrait screens the west tower is outside the original video crop.
   const narrow=W<350*k;
-  const dest=narrow&&id==='biomes'?'minecraft':narrow&&id==='minecraft'?'biomes':id;
+  const dest=narrow&&id==='craft'?'minecraft':narrow&&id==='minecraft'?'craft':id;
   if(button.dataset.dialog!==dest){
    button.dataset.dialog=dest;
-   const name=landmarks.find(item=>item[0]===dest)[1];
+   const name=projectBuildings.find(item=>item[0]===dest)[1];
    button.setAttribute('aria-label',name);button.lastChild.textContent=name;
   }
   const blocked=+process.style.opacity>.2&&cx<box.right+12&&top>box.top-20;
@@ -1616,7 +1616,7 @@ function follow(t){
   const lift=nearHero?clamp((headline.bottom+29-cy)/(h*k)+.5,.15,.67):.15;
   button.style.setProperty('--lift',lift*100+'%');
   button.classList.toggle('low',top<108||nearHero);
-  button.classList.toggle('named',!nearHero&&(['minecraft','extinction','about'].includes(dest))&&cx>53&&cx<W-53);
+  button.classList.toggle('named',!nearHero&&(['minecraft','extinction','about','craft'].includes(dest))&&cx>53&&cx<W-53);
   locate(button,cx,cy,Math.max(44,w*k),Math.max(44,h*k));
  }
 }
