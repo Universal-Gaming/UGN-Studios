@@ -8,3 +8,24 @@
 .studio-metrics.footer-metrics{margin-top:18px}
 @media(max-width:760px){.studio-metrics.home-metrics{top:60px;left:15px;gap:7px;font-size:11px}.hero-stage{top:90px}}
 @media(max-height:500px){.studio-metrics.home-metrics{top:44px;left:12px}.hero-stage{top:74px}}
+
+/* Mobile navigation and touch targets; desktop city layout stays unchanged. */
+@media(max-width:760px){
+ .nav{height:auto;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand actions" "secondary secondary";align-content:start;gap:3px 8px;padding:7px 12px 4px;background:linear-gradient(#0b1525ed,#0b15259e 75%,transparent)}
+ .nav .wordmark{grid-area:brand;justify-self:start;font-size:clamp(11px,3.5vw,15px);white-space:nowrap}
+ .nav-left{grid-area:secondary;display:flex;gap:22px;align-items:center;justify-content:center}
+ .nav-left .nav-link{font-size:11px;min-height:36px;display:inline-flex;align-items:center}
+ .nav-right{grid-area:actions;gap:5px;justify-content:flex-end}
+ .nav .pill{height:44px;min-height:44px;padding-inline:9px;font-size:10px}
+ .studio-metrics.home-metrics{top:98px;left:12px;right:12px;gap:7px;font-size:11px}
+ .hero-stage{top:130px}
+ .directory-tools input,.directory-tools select{font-size:16px;min-height:44px}
+ #directory-results button{min-height:44px;overflow-wrap:anywhere}
+ .map-list{max-height:calc(100dvh - 140px)}
+ .map-controls{left:12px;right:12px}
+ .map-controls .pill,.map-head .pill{min-height:44px}
+ .modal .close{width:44px;height:44px}
+ .modal .project-actions .pill,.modal .foot-actions .pill{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+}
+@media(max-width:360px){.nav{padding-inline:8px;gap:3px 5px}.nav .pill{padding-inline:7px;font-size:9px}}
+@media(max-width:760px) and (max-height:500px){.hero-stage{top:128px}.crest{height:15vh;width:24vh}}
