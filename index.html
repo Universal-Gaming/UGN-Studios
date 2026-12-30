@@ -5,8 +5,71 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preload" as="image" href="assets/ugn.jpeg">
 <meta name="theme-color" content="#0f1626">
-<meta name="description" content="UGN STUDIOS — an independent video game development studio building immersive worlds and ambitious games.">
-<title>UGN STUDIOS — Where imagination becomes reality</title>
+<meta name="description" content="UGN Studios is the independent game development studio behind Universal Gaming Network. Explore original games, immersive worlds and Project: Extinction.">
+<link rel="canonical" href="https://studios.universalgaming.us/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UGN Studios">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://studios.universalgaming.us/">
+<meta property="og:title" content="UGN Studios | Independent Game Development">
+<meta property="og:description" content="UGN Studios is the independent game development studio behind Universal Gaming Network. Explore original games, immersive worlds and Project: Extinction.">
+<meta property="og:image" content="https://studios.universalgaming.us/assets/poster.jpg">
+<meta property="og:image:alt" content="UGN Studios cinematic city artwork">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="UGN Studios | Independent Game Development">
+<meta name="twitter:description" content="UGN Studios is the independent game development studio behind Universal Gaming Network. Explore original games, immersive worlds and Project: Extinction.">
+<meta name="twitter:image" content="https://studios.universalgaming.us/assets/poster.jpg">
+<meta name="twitter:image:alt" content="UGN Studios cinematic city artwork">
+<link rel="icon" type="image/jpeg" href="https://studios.universalgaming.us/assets/ugn.jpeg">
+<title>UGN Studios | Independent Game Development</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://studios.universalgaming.us/#organization",
+      "name": "UGN Studios",
+      "url": "https://studios.universalgaming.us/",
+      "description": "UGN Studios is the independent game development studio behind Universal Gaming Network. Explore original games, immersive worlds and Project: Extinction.",
+      "logo": "https://studios.universalgaming.us/assets/ugn.jpeg",
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "Universal Gaming Network",
+        "url": "https://www.universalgaming.us/"
+      },
+      "sameAs": [
+        "https://github.com/Universal-Gaming/UGN-Studios"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://studios.universalgaming.us/#website",
+      "name": "UGN Studios",
+      "url": "https://studios.universalgaming.us/",
+      "publisher": {
+        "@id": "https://studios.universalgaming.us/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://studios.universalgaming.us/#webpage",
+      "name": "UGN Studios | Independent Game Development",
+      "url": "https://studios.universalgaming.us/",
+      "description": "UGN Studios is the independent game development studio behind Universal Gaming Network. Explore original games, immersive worlds and Project: Extinction.",
+      "isPartOf": {
+        "@id": "https://studios.universalgaming.us/#website"
+      },
+      "about": {
+        "@id": "https://studios.universalgaming.us/#organization"
+      },
+      "inLanguage": "en"
+    }
+  ]
+}
+</script>
 <style>
 @font-face{font-family:"Inter Tight";src:url(assets/inter-tight-latin.woff2) format("woff2");font-style:normal;font-weight:400 700;font-display:swap}
 :root{--u:clamp(.72px,min(100vw / 1440,100vh / 960),1.5px);--night:#0f1626;--ink:#f4f6fa;--secondary:rgba(244,246,250,.72);--muted:rgba(244,246,250,.46);--pill:#2a3245;--lime:#c6ff2e;--cyan:#3fd8ff;--hairline:rgba(255,255,255,.22);color-scheme:dark}
@@ -243,7 +306,11 @@ html:has(dialog[open]){overflow:hidden}
  .crest{height:17vh;width:27.3vh}
 }
 
+.nav-link,.pill{text-decoration:none}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.seo-page-link{display:inline-flex;margin-top:16px;color:var(--lime);font-weight:600;font-size:14px;text-underline-offset:4px}
 </style>
+<noscript><style>.loader,.cue,#enter,.nav-right [data-dialog="join"],#anchors,.process{display:none!important}.track{height:100vh}.hero-stage{position:absolute}.scene{position:relative}</style></noscript>
 </head>
 <body>
 <main class="track" id="track">
@@ -254,13 +321,13 @@ html:has(dialog[open]){overflow:hidden}
  </div>
  <div id="anchors" aria-label="Interactive buildings"></div>
  <nav class="nav" aria-label="Main navigation">
-  <div class="nav-left"><button class="nav-link" data-dialog="games">Our Games</button><button class="nav-link" data-dialog="about">About Us</button></div>
+  <div class="nav-left"><a class="nav-link" href="/games/" data-dialog="games">Our Games</a><a class="nav-link" href="/about/" data-dialog="about">About Us</a></div>
   <button class="wordmark" id="home" aria-label="UGN Studios, return to start">UGN STUDIOS</button>
   <div class="nav-right"><button class="pill" data-dialog="join">Join Our Team</button><button class="pill lime" id="enter"><span class="city-icon" aria-hidden="true"></span>Explore City</button></div>
  </nav>
  <div class="hero-stage">
   <div class="hero-copy" id="hero">
-   <h1><span role="img" aria-label="UGN" class="crest"></span><span class="studio">STUDIOS</span></h1>
+   <h1><span class="visually-hidden">UGN </span><span aria-hidden="true" class="crest"></span><span class="studio">STUDIOS</span></h1>
    <p class="tagline">Where imagination becomes reality.</p>
    <p class="subline">Creating immersive worlds, pushing the boundaries of gameplay and building the next generation of gaming experiences.</p>
   </div>
@@ -316,6 +383,7 @@ html:has(dialog[open]){overflow:hidden}
  <h2 id="dialog-title">Our games</h2>
  <button class="tile" data-dialog="minecraft" style="--pos:83% 28%"><small>Minecraft · Java &amp; Bedrock</small><b>Universal Gaming</b></button>
  <button class="tile" data-dialog="extinction" style="--pos:17% 65%"><small>In development</small><b>Project: Extinction</b></button>
+ <a class="seo-page-link" href="/games/">View all games and projects</a>
 </template>
 <template id="minecraft">
  <div class="panorama" style="--pos:79% 28%;--crop:335%"></div>
@@ -345,6 +413,7 @@ html:has(dialog[open]){overflow:hidden}
  <h3>Gameplay reimagined</h3><p>Innovative mechanics, dynamic intelligence and realistic environments are at the heart of our vision.</p>
  <h3>The future of UGN</h3><p>We aim to build passionate communities and continually push our creative and technological boundaries.</p>
  <button class="pill lime" data-dialog="games">Explore our games</button>
+ <div><a class="seo-page-link" href="/about/">Read about UGN Studios</a></div>
 </template>
 <template id="join">
  <div class="eyebrow">Join UGN</div>
@@ -465,7 +534,7 @@ function openDialog(name){
 }
 document.addEventListener('click',e=>{
  const btn=e.target.closest('[data-dialog]');
- if(btn){openDialog(btn.dataset.dialog);return}
+ if(btn){if(btn.tagName==='A'){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault()}openDialog(btn.dataset.dialog);return}
  if(e.target.id==='copy-interest'){
   const status=document.querySelector('#copy-status');
   const content='Hi UGN STUDIOS, I am interested in contributing to your game development team.\n\nName: \nRole / skills: \nPortfolio or examples of work: \nAvailability: \n';
